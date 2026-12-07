@@ -1,8 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import heroSoaps from "@/assets/hero-soaps.jpg";
-import smoothSoap from "@/assets/smooth-soap.jpg";
-import gharSoap from "@/assets/ghar-soap.jpg";
+import { PRODUCTS, type CartItem, type Product } from "@/lib/products";
 
 // 👇 Replace with your WhatsApp number in international format (no + or spaces)
 const WHATSAPP_NUMBER = "919104133301";
@@ -17,19 +16,24 @@ export const Route = createFileRoute("/")({
         content:
           "Two handmade soaps. One smooth modern bar, one rustic ghar soap. Order on WhatsApp.",
       },
+      { property: "og:title", content: "Velora — Handmade Luxury Soap" },
+      {
+        property: "og:description",
+        content: "Explore two handmade soaps, each with its own character and everyday ritual.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Velora — Handmade Luxury Soap" },
+      {
+        name: "twitter:description",
+        content: "Explore two handmade soaps, each with its own character and everyday ritual.",
+      },
     ],
   }),
   component: Index,
 });
 
-type Product = { id: string; name: string; tag: string; price: number; img: string };
-type CartItem = Product & { qty: number };
 type Profile = { name: string; phone: string; address: string };
-
-const PRODUCTS: Product[] = [
-  { id: "smooth", name: "Smooth Soap", tag: "Premium skincare", price: 199, img: smoothSoap },
-  { id: "ghar", name: "Ghar Soap", tag: "Traditional herbal", price: 149, img: gharSoap },
-];
 
 function loadCart(): CartItem[] {
   if (typeof window === "undefined") return [];
@@ -180,12 +184,26 @@ function Shop({ onAdd }: { onAdd: (p: Product) => void }) {
           {PRODUCTS.map((p) => (
             <article key={p.id} className="card-soft overflow-hidden flex flex-col">
               <div className="aspect-square overflow-hidden bg-muted">
-                <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover" />
+                <Link to="/products/$productId" params={{ productId: p.id }} aria-label={`View ${p.name} details`}>
+                  <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover" />
+                </Link>
               </div>
               <div className="p-6 flex flex-col flex-1">
                 <p className="eyebrow mb-2">{p.tag}</p>
-                <h3 className="text-2xl mb-1">{p.name}</h3>
+                <h3 className="text-2xl mb-1">
+                  <Link to="/products/$productId" params={{ productId: p.id }} className="hover:text-olive">
+                    {p.name}
+                  </Link>
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mt-2">{p.summary}</p>
                 <div className="font-serif text-3xl text-olive mt-2 mb-5">₹{p.price}</div>
+                <Link
+                  to="/products/$productId"
+                  params={{ productId: p.id }}
+                  className="text-sm text-muted-foreground hover:text-foreground mb-4"
+                >
+                  View product details <span aria-hidden="true">→</span>
+                </Link>
                 <button onClick={() => onAdd(p)} className="btn-primary mt-auto">Add to Cart</button>
               </div>
             </article>

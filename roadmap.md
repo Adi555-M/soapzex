@@ -1,3 +1,4 @@
 - [ ] Add linked, premium preview pages for both soaps.
+- [ ] Use editable suggested descriptions and let the owner add exact ingredients later.
 - [ ] Verify product navigation and cart handoff.
 - [ ] Confirm build and dependency update.

@@ -1,0 +1,1 @@
+- Keep soap catalog records in `src/lib/products.ts` so the storefront and product detail page share one source of truth.
