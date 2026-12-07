@@ -1,0 +1,3 @@
+- [ ] Add linked, premium preview pages for both soaps.
+- [ ] Verify product navigation and cart handoff.
+- [ ] Confirm build and dependency update.
